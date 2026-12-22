@@ -1,0 +1,17 @@
+name: Diagnostic feedback
+description: Report a reproducible, sanitized diagnostic concern
+body:
+  - type: input
+    attributes:
+      label: Utility file and Oracle version
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected vs observed behavior
+      description: Synthetic output only; no database identifiers, hostnames, or credentials.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Official reference or test evidence
