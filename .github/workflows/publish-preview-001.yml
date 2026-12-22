@@ -1,0 +1,47 @@
+name: Publish the approved v0.1.0-rc.1 preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/releases/v0.1.0-rc.1.md'
+permissions:
+  contents: read
+concurrency:
+  group: toolkit-preview-v0.1.0-rc.1
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'fakhruddin7939-stack/3amdba-toolkit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m unittest discover -s tests -v
+  publish:
+    if: github.repository == 'fakhruddin7939-stack/3amdba-toolkit' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Publish exact verified commit as a prerelease
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          repo='fakhruddin7939-stack/3amdba-toolkit'
+          tag='v0.1.0-rc.1'
+          if existing="$(gh api "repos/$repo/git/ref/tags/$tag" --jq '.object.sha' 2>/dev/null)"; then
+            test "$existing" = "$GITHUB_SHA"
+          fi
+          if ! gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$repo" --target "$GITHUB_SHA" --prerelease --latest=false --title '3AM DBA Toolkit v0.1.0-rc.1 — Preview' --notes 'Eight read-only Oracle DBA diagnostic SQL utilities with documentation, compatibility notes, automated offline checks, and security guidance. The tagged commit passed the offline release checks. Oracle 19c documentation reviewed; Data Guard lag 26ai reference reviewed. Live Oracle execution, cross-version runtime compatibility, and independent review remain pending. This is a prerelease, not a production-certified stable version.'
+          fi
+          test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq '.object.sha')" = "$GITHUB_SHA"
+          test "$(gh release view "$tag" --repo "$repo" --json isPrerelease,isDraft --jq '.isPrerelease == true and .isDraft == false')" = true
+          gh release view "$tag" --repo "$repo" --json url,tagName,isPrerelease,isDraft
