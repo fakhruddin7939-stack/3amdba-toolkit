@@ -1,0 +1,79 @@
+{
+  "health-check/instance_database.sql": {
+    "views": [
+      "V$INSTANCE",
+      "V$DATABASE"
+    ],
+    "statements": 2,
+    "documented_versions": [
+      "19c"
+    ]
+  },
+  "health-check/tablespace_usage.sql": {
+    "views": [
+      "DBA_TABLESPACE_USAGE_METRICS",
+      "DBA_TABLESPACES"
+    ],
+    "statements": 1,
+    "documented_versions": [
+      "19c"
+    ]
+  },
+  "performance/current_waits.sql": {
+    "views": [
+      "V$SESSION"
+    ],
+    "statements": 1,
+    "documented_versions": [
+      "19c"
+    ]
+  },
+  "backup-recovery/rman_jobs.sql": {
+    "views": [
+      "V$RMAN_BACKUP_JOB_DETAILS"
+    ],
+    "statements": 1,
+    "documented_versions": [
+      "19c"
+    ]
+  },
+  "data-guard/check_lag.sql": {
+    "views": [
+      "V$DATAGUARD_STATS"
+    ],
+    "statements": 1,
+    "documented_versions": [
+      "19c",
+      "26ai"
+    ]
+  },
+  "rac/instance_waiters.sql": {
+    "views": [
+      "GV$INSTANCE",
+      "GV$SESSION"
+    ],
+    "statements": 2,
+    "documented_versions": [
+      "19c"
+    ]
+  },
+  "asm/diskgroup_capacity.sql": {
+    "views": [
+      "V$ASM_DISKGROUP_STAT"
+    ],
+    "statements": 1,
+    "documented_versions": [
+      "19c"
+    ]
+  },
+  "goldengate/integrated_processes.sql": {
+    "views": [
+      "DBA_CAPTURE",
+      "DBA_APPLY"
+    ],
+    "statements": 2,
+    "documented_versions": [
+      "19c"
+    ]
+  }
+}
